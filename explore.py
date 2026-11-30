@@ -33,3 +33,10 @@ top_east = (
 )
 print(top_east.head(10))
 top_east.to_csv("data/explored.csv", index=False)
+
+by_category = df.groupby("category").agg(
+    orders=("revenue", "count"),
+    total_quantity=("quantity", "sum"),
+    total_revenue=("revenue", "sum"),
+)
+print(by_category)
