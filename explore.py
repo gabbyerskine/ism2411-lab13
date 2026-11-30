@@ -40,3 +40,10 @@ by_category = df.groupby("category").agg(
     total_revenue=("revenue", "sum"),
 )
 print(by_category)
+
+by_category = df.groupby("category").agg(
+    orders=("revenue", "count"),
+    total_quantity=("quantity", "sum"),
+    total_revenue=("revenue", "sum"),
+)
+print(by_category)
