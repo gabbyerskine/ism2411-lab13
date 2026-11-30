@@ -8,3 +8,5 @@ print(df.dtypes)
 south = df[df["region"] == "South"]
 print(len(south))
 print(south.head())
+
+print(df.sort_values("revenue", ascending=False).head(5))
