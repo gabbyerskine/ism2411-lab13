@@ -25,3 +25,11 @@ by_region = df.groupby("region").agg(
     avg_revenue=("revenue", "mean"),
 )
 print(by_region)
+
+top_east = (
+    df[df["region"] == "East"][["order_date", "product", "quantity", "revenue"]]
+    .assign(unit_price=lambda d: d["revenue"] / d["quantity"])
+    .sort_values("revenue", ascending=False)
+)
+print(top_east.head(10))
+top_east.to_csv("data/explored.csv", index=False)
