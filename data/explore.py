@@ -49,3 +49,7 @@ by_category = df.groupby("category").agg(
     total_revenue=("revenue", "sum"),
 )
 print(by_category)
+
+#1 A boolean filter checks each row against a true-or-false rule and only keeps the ones that match. It basically acts like a yes-or-no bouncer for your rows.
+#2 df["revenue"] gives you a single column as a Series, while df[["revenue"]] keeps it as a 2D DataFrame table. It matters whenever a step or function needs a DataFrame instead of a 1D Series.
+#3You can save the steps in a script and re-run them on new data anytime instead of doing the same clicks over and over in Excel.
