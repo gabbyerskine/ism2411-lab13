@@ -18,3 +18,10 @@ print(big_south.head())
 summary = df[["product", "quantity", "revenue"]].copy()
 summary["unit_price"] = summary["revenue"] / summary["quantity"]
 print(summary.sort_values("unit_price", ascending=False).head(5))
+
+by_region = df.groupby("region").agg(
+    orders=("revenue", "count"),
+    total_revenue=("revenue", "sum"),
+    avg_revenue=("revenue", "mean"),
+)
+print(by_region)
